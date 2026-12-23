@@ -147,6 +147,8 @@ QtObject {
                             source: slide.entry.source
                             sourceSize: Qt.size(slide.width * root.maxZoom, slide.height * root.maxZoom)
                             fillMode: Image.PreserveAspectCrop
+                            // phone photos are often saved sideways with a tag saying which way is up
+                            autoTransform: true
                             asynchronous: true
                             cache: false
                             smooth: true
@@ -167,6 +169,7 @@ QtObject {
                             readonly property bool ready: status === AnimatedImage.Ready
                             source: slide.entry.source
                             fillMode: Image.PreserveAspectFit
+                            autoTransform: true
                             asynchronous: true
                             cache: false
                             playing: true
