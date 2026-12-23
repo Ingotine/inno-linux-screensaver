@@ -21,6 +21,11 @@ part of Plasma.
 
 ## Install
 
+First bring your system fully up to date (on KDE neon: `sudo pkcon update`, then reboot
+if it asks). The install script installs its build tools with your package manager, and
+that can upgrade Qt and the KDE libraries without upgrading the rest of Plasma. A
+half-upgraded Plasma breaks: KDE apps can crash or lose their styling.
+
 ```sh
 git clone https://github.com/Ingotine/inno-linux-screensaver.git
 cd inno-linux-screensaver
@@ -33,8 +38,8 @@ starts the screensaver. It also starts by itself at every login.
 Then open **System Settings → Security & Privacy → Screensaver** to choose folders,
 timing and effects. Changes apply immediately. Use **Preview** to try it out.
 
-To update: `git pull && ./install.sh`. It rebuilds, reinstalls and restarts the
-screensaver.
+To update: do a full system upgrade first, then `git pull && ./install.sh`. It rebuilds,
+reinstalls and restarts the screensaver.
 
 > Tip: Plasma's lock screen also kicks in after 5 minutes by default. Set the screensaver
 > to start earlier than that, or the lock screen will cover it.
